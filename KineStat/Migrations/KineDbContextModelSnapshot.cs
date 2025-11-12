@@ -38,13 +38,16 @@ namespace KineStat.Migrations
                     b.ToTable("BilanRedflag");
                 });
 
-            modelBuilder.Entity("KineStat.Models.Answer", b =>
+            modelBuilder.Entity("KineStat.Models.AnswerBool", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("integer");
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<bool>("BoolValue")
+                        .HasColumnType("boolean");
 
                     b.Property<string>("Comment")
                         .IsRequired()
@@ -64,7 +67,72 @@ namespace KineStat.Migrations
 
                     b.HasIndex("QuestionId");
 
-                    b.ToTable("Answer");
+                    b.ToTable("AnswerBool");
+                });
+
+            modelBuilder.Entity("KineStat.Models.AnswerLadder", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Comment")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<int>("LadderValue")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("QuestionId")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("Score")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Value")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("QuestionId");
+
+                    b.ToTable("AnswerLadder");
+                });
+
+            modelBuilder.Entity("KineStat.Models.AnswerQCM", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Comment")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<int>("QuestionId")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("Score")
+                        .HasColumnType("integer");
+
+                    b.PrimitiveCollection<List<string>>("SelectedAnswers")
+                        .IsRequired()
+                        .HasColumnType("text[]");
+
+                    b.Property<string>("Value")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("QuestionId");
+
+                    b.ToTable("AnswerQCM");
                 });
 
             modelBuilder.Entity("KineStat.Models.Bilan", b =>
@@ -368,7 +436,29 @@ namespace KineStat.Migrations
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("KineStat.Models.Answer", b =>
+            modelBuilder.Entity("KineStat.Models.AnswerBool", b =>
+                {
+                    b.HasOne("KineStat.Models.Question", "Question")
+                        .WithMany()
+                        .HasForeignKey("QuestionId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Question");
+                });
+
+            modelBuilder.Entity("KineStat.Models.AnswerLadder", b =>
+                {
+                    b.HasOne("KineStat.Models.Question", "Question")
+                        .WithMany()
+                        .HasForeignKey("QuestionId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Question");
+                });
+
+            modelBuilder.Entity("KineStat.Models.AnswerQCM", b =>
                 {
                     b.HasOne("KineStat.Models.Question", "Question")
                         .WithMany()
