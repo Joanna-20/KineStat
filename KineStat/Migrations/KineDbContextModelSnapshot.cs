@@ -244,8 +244,17 @@ namespace KineStat.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
+                    b.Property<string>("Address")
+                        .HasColumnType("text");
+
                     b.Property<DateTime>("BirthDate")
                         .HasColumnType("date");
+
+                    b.Property<string>("DoctorINAMI")
+                        .HasColumnType("text");
+
+                    b.Property<string>("DoctorName")
+                        .HasColumnType("text");
 
                     b.Property<string>("Email")
                         .IsRequired()
