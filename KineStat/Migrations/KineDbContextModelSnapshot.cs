@@ -144,7 +144,7 @@ namespace KineStat.Migrations
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
                     b.Property<DateTime>("Date")
-                        .HasColumnType("timestamp with time zone");
+                        .HasColumnType("date");
 
                     b.Property<int>("PatientId")
                         .HasColumnType("integer");
@@ -245,7 +245,7 @@ namespace KineStat.Migrations
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
                     b.Property<DateTime>("BirthDate")
-                        .HasColumnType("timestamp with time zone");
+                        .HasColumnType("date");
 
                     b.Property<string>("Email")
                         .IsRequired()
@@ -512,11 +512,13 @@ namespace KineStat.Migrations
 
             modelBuilder.Entity("KineStat.Models.Patient", b =>
                 {
-                    b.HasOne("KineStat.Models.Physio", null)
+                    b.HasOne("KineStat.Models.Physio", "Physio")
                         .WithMany("Patients")
                         .HasForeignKey("PhysioId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("Physio");
                 });
 
             modelBuilder.Entity("KineStat.Models.Question", b =>
