@@ -23,19 +23,19 @@ namespace KineStat.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
-            modelBuilder.Entity("BilanRedflag", b =>
+            modelBuilder.Entity("CategoryPathology", b =>
                 {
-                    b.Property<int>("BilansId")
+                    b.Property<int>("CategoriesId")
                         .HasColumnType("integer");
 
-                    b.Property<int>("RedFlagsDetectedId")
+                    b.Property<int>("PathologiesId")
                         .HasColumnType("integer");
 
-                    b.HasKey("BilansId", "RedFlagsDetectedId");
+                    b.HasKey("CategoriesId", "PathologiesId");
 
-                    b.HasIndex("RedFlagsDetectedId");
+                    b.HasIndex("PathologiesId");
 
-                    b.ToTable("BilanRedflag");
+                    b.ToTable("CategoryPathology");
                 });
 
             modelBuilder.Entity("KineStat.Models.AnswerBool", b =>
@@ -173,9 +173,6 @@ namespace KineStat.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
-                    b.Property<double>("Prior")
-                        .HasColumnType("double precision");
-
                     b.HasKey("Id");
 
                     b.ToTable("Category");
@@ -211,12 +208,6 @@ namespace KineStat.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
-                    b.Property<int?>("CategorieId")
-                        .HasColumnType("integer");
-
-                    b.Property<int?>("CategoryId")
-                        .HasColumnType("integer");
-
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasColumnType("text");
@@ -224,14 +215,12 @@ namespace KineStat.Migrations
                     b.Property<double>("Prior")
                         .HasColumnType("double precision");
 
-                    b.Property<int?>("RedFlagId")
+                    b.Property<int?>("RedflagId")
                         .HasColumnType("integer");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("CategoryId");
-
-                    b.HasIndex("RedFlagId");
+                    b.HasIndex("RedflagId");
 
                     b.ToTable("Pathology");
                 });
@@ -352,6 +341,9 @@ namespace KineStat.Migrations
                     b.Property<double>("RVPositif")
                         .HasColumnType("double precision");
 
+                    b.Property<int?>("RedflagId")
+                        .HasColumnType("integer");
+
                     b.Property<string>("Title")
                         .IsRequired()
                         .HasColumnType("text");
@@ -365,6 +357,8 @@ namespace KineStat.Migrations
                     b.HasIndex("BilanID");
 
                     b.HasIndex("ClusterId");
+
+                    b.HasIndex("RedflagId");
 
                     b.ToTable("Question");
 
@@ -381,7 +375,10 @@ namespace KineStat.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
-                    b.Property<int>("Category")
+                    b.Property<int?>("BilanId")
+                        .HasColumnType("integer");
+
+                    b.Property<int?>("CategoryId")
                         .HasColumnType("integer");
 
                     b.Property<string>("Name")
@@ -393,7 +390,11 @@ namespace KineStat.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Redflags");
+                    b.HasIndex("BilanId");
+
+                    b.HasIndex("CategoryId");
+
+                    b.ToTable("Redflag");
                 });
 
             modelBuilder.Entity("KineStat.Models.QuestionBool", b =>
@@ -430,17 +431,17 @@ namespace KineStat.Migrations
                     b.HasDiscriminator().HasValue("QuestionQCM");
                 });
 
-            modelBuilder.Entity("BilanRedflag", b =>
+            modelBuilder.Entity("CategoryPathology", b =>
                 {
-                    b.HasOne("KineStat.Models.Bilan", null)
+                    b.HasOne("KineStat.Models.Category", null)
                         .WithMany()
-                        .HasForeignKey("BilansId")
+                        .HasForeignKey("CategoriesId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("KineStat.Models.Redflag", null)
+                    b.HasOne("KineStat.Models.Pathology", null)
                         .WithMany()
-                        .HasForeignKey("RedFlagsDetectedId")
+                        .HasForeignKey("PathologiesId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });
@@ -506,17 +507,9 @@ namespace KineStat.Migrations
 
             modelBuilder.Entity("KineStat.Models.Pathology", b =>
                 {
-                    b.HasOne("KineStat.Models.Category", "Category")
-                        .WithMany()
-                        .HasForeignKey("CategoryId");
-
-                    b.HasOne("KineStat.Models.Redflag", "RedFlag")
+                    b.HasOne("KineStat.Models.Redflag", null)
                         .WithMany("Pathologies")
-                        .HasForeignKey("RedFlagId");
-
-                    b.Navigation("Category");
-
-                    b.Navigation("RedFlag");
+                        .HasForeignKey("RedflagId");
                 });
 
             modelBuilder.Entity("KineStat.Models.Patient", b =>
@@ -542,12 +535,33 @@ namespace KineStat.Migrations
                         .WithMany("Questions")
                         .HasForeignKey("ClusterId");
 
+                    b.HasOne("KineStat.Models.Redflag", "Redflag")
+                        .WithMany("Questions")
+                        .HasForeignKey("RedflagId");
+
                     b.Navigation("Cluster");
+
+                    b.Navigation("Redflag");
+                });
+
+            modelBuilder.Entity("KineStat.Models.Redflag", b =>
+                {
+                    b.HasOne("KineStat.Models.Bilan", null)
+                        .WithMany("RedFlagsDetected")
+                        .HasForeignKey("BilanId");
+
+                    b.HasOne("KineStat.Models.Category", "Category")
+                        .WithMany()
+                        .HasForeignKey("CategoryId");
+
+                    b.Navigation("Category");
                 });
 
             modelBuilder.Entity("KineStat.Models.Bilan", b =>
                 {
                     b.Navigation("Questions");
+
+                    b.Navigation("RedFlagsDetected");
                 });
 
             modelBuilder.Entity("KineStat.Models.Category", b =>
@@ -575,6 +589,8 @@ namespace KineStat.Migrations
             modelBuilder.Entity("KineStat.Models.Redflag", b =>
                 {
                     b.Navigation("Pathologies");
+
+                    b.Navigation("Questions");
                 });
 #pragma warning restore 612, 618
         }
