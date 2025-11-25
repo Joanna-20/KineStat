@@ -261,6 +261,9 @@ namespace KineStat.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
+                    b.Property<int>("PatientStatus")
+                        .HasColumnType("integer");
+
                     b.Property<string>("PhoneNumber")
                         .IsRequired()
                         .HasColumnType("text");
