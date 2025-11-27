@@ -63,6 +63,9 @@ namespace KineStat.Migrations
                     b.Property<DateTime>("Date")
                         .HasColumnType("date");
 
+                    b.Property<int>("DossierId")
+                        .HasColumnType("integer");
+
                     b.Property<int?>("MedicalRecordId")
                         .HasColumnType("integer");
 
@@ -73,6 +76,8 @@ namespace KineStat.Migrations
                         .HasColumnType("integer");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("DossierId");
 
                     b.HasIndex("MedicalRecordId");
 
@@ -149,6 +154,34 @@ namespace KineStat.Migrations
                     b.HasIndex("CategoryId");
 
                     b.ToTable("Cluster");
+                });
+
+            modelBuilder.Entity("KineStat.Models.Dossier", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("DateOuverture")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Notes")
+                        .HasColumnType("text");
+
+                    b.Property<int>("PatientId")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Titre")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("PatientId");
+
+                    b.ToTable("Dossiers");
                 });
 
             modelBuilder.Entity("KineStat.Models.MedicalContext", b =>
@@ -638,6 +671,12 @@ namespace KineStat.Migrations
 
             modelBuilder.Entity("KineStat.Models.Assessment", b =>
                 {
+                    b.HasOne("KineStat.Models.Dossier", "Dossier")
+                        .WithMany("Assessments")
+                        .HasForeignKey("DossierId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
                     b.HasOne("KineStat.Models.MedicalRecord", null)
                         .WithMany("Assessments")
                         .HasForeignKey("MedicalRecordId");
@@ -653,6 +692,8 @@ namespace KineStat.Migrations
                         .HasForeignKey("PhysioId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("Dossier");
 
                     b.Navigation("Patient");
 
@@ -683,6 +724,17 @@ namespace KineStat.Migrations
                     b.HasOne("KineStat.Models.Category", null)
                         .WithMany("Clusters")
                         .HasForeignKey("CategoryId");
+                });
+
+            modelBuilder.Entity("KineStat.Models.Dossier", b =>
+                {
+                    b.HasOne("KineStat.Models.Patient", "Patient")
+                        .WithMany("Dossiers")
+                        .HasForeignKey("PatientId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Patient");
                 });
 
             modelBuilder.Entity("KineStat.Models.Pathology", b =>
@@ -857,6 +909,11 @@ namespace KineStat.Migrations
                     b.Navigation("Questions");
                 });
 
+            modelBuilder.Entity("KineStat.Models.Dossier", b =>
+                {
+                    b.Navigation("Assessments");
+                });
+
             modelBuilder.Entity("KineStat.Models.MedicalContext", b =>
                 {
                     b.Navigation("PriorContexts");
@@ -870,6 +927,8 @@ namespace KineStat.Migrations
             modelBuilder.Entity("KineStat.Models.Patient", b =>
                 {
                     b.Navigation("Assessments");
+
+                    b.Navigation("Dossiers");
                 });
 
             modelBuilder.Entity("KineStat.Models.Physio", b =>
