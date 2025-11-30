@@ -95,6 +95,9 @@ namespace KineStat.Migrations
                     b.Property<int>("DossierId")
                         .HasColumnType("integer");
 
+                    b.Property<int>("MedicalContextId")
+                        .HasColumnType("integer");
+
                     b.Property<int?>("MedicalRecordId")
                         .HasColumnType("integer");
 
@@ -107,6 +110,8 @@ namespace KineStat.Migrations
                     b.HasKey("Id");
 
                     b.HasIndex("DossierId");
+
+                    b.HasIndex("MedicalContextId");
 
                     b.HasIndex("MedicalRecordId");
 
@@ -704,6 +709,12 @@ namespace KineStat.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.HasOne("KineStat.Models.MedicalContext", "MedicalContext")
+                        .WithMany()
+                        .HasForeignKey("MedicalContextId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
                     b.HasOne("KineStat.Models.MedicalRecord", null)
                         .WithMany("Assessments")
                         .HasForeignKey("MedicalRecordId");
@@ -721,6 +732,8 @@ namespace KineStat.Migrations
                         .IsRequired();
 
                     b.Navigation("Dossier");
+
+                    b.Navigation("MedicalContext");
 
                     b.Navigation("Patient");
 
