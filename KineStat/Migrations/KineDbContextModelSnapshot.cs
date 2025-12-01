@@ -749,7 +749,7 @@ namespace KineStat.Migrations
                         .IsRequired();
 
                     b.HasOne("KineStat.Models.QuestionQCM", null)
-                        .WithMany("Choices")
+                        .WithMany("Answers")
                         .HasForeignKey("QuestionQCMId");
 
                     b.Navigation("Question");
@@ -889,13 +889,13 @@ namespace KineStat.Migrations
                         .HasForeignKey("AnswerId");
 
                     b.HasOne("KineStat.Models.Patient", "Patient")
-                        .WithMany()
+                        .WithMany("Responses")
                         .HasForeignKey("PatientId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.HasOne("KineStat.Models.Question", "Question")
-                        .WithMany()
+                        .WithMany("PatientResponses")
                         .HasForeignKey("QuestionId");
 
                     b.Navigation("Answer");
@@ -1046,6 +1046,8 @@ namespace KineStat.Migrations
                     b.Navigation("Assessments");
 
                     b.Navigation("Dossiers");
+
+                    b.Navigation("Responses");
                 });
 
             modelBuilder.Entity("KineStat.Models.Physio", b =>
@@ -1053,9 +1055,14 @@ namespace KineStat.Migrations
                     b.Navigation("Patients");
                 });
 
+            modelBuilder.Entity("KineStat.Models.Question", b =>
+                {
+                    b.Navigation("PatientResponses");
+                });
+
             modelBuilder.Entity("KineStat.Models.QuestionQCM", b =>
                 {
-                    b.Navigation("Choices");
+                    b.Navigation("Answers");
                 });
 #pragma warning restore 612, 618
         }
