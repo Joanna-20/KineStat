@@ -299,7 +299,13 @@ namespace KineStat.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
+                    b.Property<string>("ActivitesPhysiques")
+                        .HasColumnType("text");
+
                     b.Property<string>("Address")
+                        .HasColumnType("text");
+
+                    b.Property<string>("AntecedentsMedicaux")
                         .HasColumnType("text");
 
                     b.Property<DateTime>("BirthDate")
@@ -329,12 +335,18 @@ namespace KineStat.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
+                    b.Property<string>("MedicationActuelle")
+                        .HasColumnType("text");
+
                     b.Property<string>("PhoneNumber")
                         .IsRequired()
                         .HasColumnType("text");
 
                     b.Property<int>("PhysioId")
                         .HasColumnType("integer");
+
+                    b.Property<string>("Profession")
+                        .HasColumnType("text");
 
                     b.Property<string>("SocialSecurityNumber")
                         .IsRequired()
