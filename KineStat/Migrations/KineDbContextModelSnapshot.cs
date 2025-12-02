@@ -634,38 +634,30 @@ namespace KineStat.Migrations
                         .HasColumnType("integer");
 
                     b.Property<string>("Association")
-                        .IsRequired()
                         .HasColumnType("text");
 
                     b.Property<string>("Character")
-                        .IsRequired()
                         .HasColumnType("text");
 
                     b.Property<string>("ExacerbatingFactor")
-                        .IsRequired()
                         .HasColumnType("text");
 
                     b.Property<string>("Onset")
-                        .IsRequired()
                         .HasColumnType("text");
 
                     b.Property<int>("PatientId")
                         .HasColumnType("integer");
 
                     b.Property<string>("Radiation")
-                        .IsRequired()
                         .HasColumnType("text");
 
                     b.Property<string>("RelievingFactor")
-                        .IsRequired()
                         .HasColumnType("text");
 
                     b.Property<string>("Site")
-                        .IsRequired()
                         .HasColumnType("text");
 
                     b.Property<string>("Timing")
-                        .IsRequired()
                         .HasColumnType("text");
 
                     b.HasKey("Id");
