@@ -153,6 +153,9 @@ namespace KineStat.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
+                    b.Property<int?>("AssessmentId")
+                        .HasColumnType("integer");
+
                     b.Property<int>("CategoryId")
                         .HasColumnType("integer");
 
@@ -163,6 +166,8 @@ namespace KineStat.Migrations
                         .HasColumnType("double precision");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("AssessmentId");
 
                     b.HasIndex("CategoryId");
 
@@ -832,6 +837,10 @@ namespace KineStat.Migrations
 
             modelBuilder.Entity("KineStat.Models.ClinicalData", b =>
                 {
+                    b.HasOne("KineStat.Models.Assessment", "Assessment")
+                        .WithMany()
+                        .HasForeignKey("AssessmentId");
+
                     b.HasOne("KineStat.Models.Category", "Category")
                         .WithMany()
                         .HasForeignKey("CategoryId")
@@ -843,6 +852,8 @@ namespace KineStat.Migrations
                         .HasForeignKey("PatientId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("Assessment");
 
                     b.Navigation("Category");
 
