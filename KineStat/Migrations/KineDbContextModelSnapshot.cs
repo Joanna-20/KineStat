@@ -451,6 +451,9 @@ namespace KineStat.Migrations
                     b.Property<int?>("AnswerId")
                         .HasColumnType("integer");
 
+                    b.Property<int?>("AssessmentId")
+                        .HasColumnType("integer");
+
                     b.Property<string>("CustomTestName")
                         .HasMaxLength(200)
                         .HasColumnType("character varying(200)");
