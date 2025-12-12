@@ -247,6 +247,9 @@ namespace KineStat.Migrations
                     b.Property<int>("PatientId")
                         .HasColumnType("integer");
 
+                    b.Property<int>("Status")
+                        .HasColumnType("integer");
+
                     b.Property<string>("Titre")
                         .IsRequired()
                         .HasColumnType("text");
