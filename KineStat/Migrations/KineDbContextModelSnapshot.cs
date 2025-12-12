@@ -110,6 +110,9 @@ namespace KineStat.Migrations
                     b.Property<double?>("RedFlagsPercentage")
                         .HasColumnType("double precision");
 
+                    b.Property<int>("Status")
+                        .HasColumnType("integer");
+
                     b.HasKey("Id");
 
                     b.HasIndex("DossierId");
@@ -245,9 +248,6 @@ namespace KineStat.Migrations
                         .HasColumnType("text");
 
                     b.Property<int>("PatientId")
-                        .HasColumnType("integer");
-
-                    b.Property<int>("Status")
                         .HasColumnType("integer");
 
                     b.Property<string>("Titre")
