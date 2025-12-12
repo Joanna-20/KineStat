@@ -514,8 +514,8 @@ namespace KineStat.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
-                    b.Property<int>("INAMINumber")
-                        .HasColumnType("integer");
+                    b.Property<long>("INAMINumber")
+                        .HasColumnType("bigint");
 
                     b.Property<string>("LastName")
                         .IsRequired()
