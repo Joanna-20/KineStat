@@ -344,11 +344,17 @@ namespace KineStat.Migrations
                     b.Property<string>("Address")
                         .HasColumnType("text");
 
+                    b.Property<DateTime?>("AnonymizedDate")
+                        .HasColumnType("timestamp with time zone");
+
                     b.Property<string>("AntecedentsMedicaux")
                         .HasColumnType("text");
 
                     b.Property<DateTime>("BirthDate")
                         .HasColumnType("date");
+
+                    b.Property<DateTime>("CreatedDate")
+                        .HasColumnType("timestamp with time zone");
 
                     b.Property<int?>("DoctorId")
                         .HasColumnType("integer");
@@ -366,6 +372,9 @@ namespace KineStat.Migrations
 
                     b.Property<int?>("Height")
                         .HasColumnType("integer");
+
+                    b.Property<bool>("IsAnonymized")
+                        .HasColumnType("boolean");
 
                     b.Property<string>("LastName")
                         .IsRequired()
@@ -514,8 +523,8 @@ namespace KineStat.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
-                    b.Property<int>("INAMINumber")
-                        .HasColumnType("integer");
+                    b.Property<long>("INAMINumber")
+                        .HasColumnType("bigint");
 
                     b.Property<string>("LastName")
                         .IsRequired()
