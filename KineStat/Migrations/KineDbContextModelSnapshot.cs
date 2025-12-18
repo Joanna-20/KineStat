@@ -191,18 +191,18 @@ namespace KineStat.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
-                    b.Property<int>("MinNumberOfPositiveTests")
+                    b.Property<int?>("MinNumberOfPositiveTests")
                         .HasColumnType("integer");
 
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasColumnType("text");
 
-                    b.Property<int>("RVNegative")
-                        .HasColumnType("integer");
+                    b.Property<double?>("RVNegative")
+                        .HasColumnType("double precision");
 
-                    b.Property<int>("RVPositive")
-                        .HasColumnType("integer");
+                    b.Property<double?>("RVPositive")
+                        .HasColumnType("double precision");
 
                     b.HasKey("Id");
 
