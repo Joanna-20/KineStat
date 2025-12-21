@@ -379,6 +379,9 @@ namespace KineStat.Migrations
                     b.Property<int?>("Height")
                         .HasColumnType("integer");
 
+                    b.Property<DateTime?>("InactiveSinceDate")
+                        .HasColumnType("timestamp with time zone");
+
                     b.Property<bool>("IsAnonymized")
                         .HasColumnType("boolean");
 
