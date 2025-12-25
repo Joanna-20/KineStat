@@ -575,6 +575,32 @@ namespace KineStat.Migrations
                     b.ToTable("PriorContexts");
                 });
 
+            modelBuilder.Entity("KineStat.Models.PriorContextPathology", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("MedicalContextId")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("PathologyId")
+                        .HasColumnType("integer");
+
+                    b.Property<double>("Value")
+                        .HasColumnType("double precision");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("MedicalContextId");
+
+                    b.HasIndex("PathologyId");
+
+                    b.ToTable("PriorContextPathologies");
+                });
+
             modelBuilder.Entity("KineStat.Models.Question", b =>
                 {
                     b.Property<int>("Id")
@@ -955,6 +981,25 @@ namespace KineStat.Migrations
                     b.Navigation("Category");
 
                     b.Navigation("MedicalContext");
+                });
+
+            modelBuilder.Entity("KineStat.Models.PriorContextPathology", b =>
+                {
+                    b.HasOne("KineStat.Models.MedicalContext", "MedicalContext")
+                        .WithMany()
+                        .HasForeignKey("MedicalContextId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("KineStat.Models.Pathology", "Pathology")
+                        .WithMany()
+                        .HasForeignKey("PathologyId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("MedicalContext");
+
+                    b.Navigation("Pathology");
                 });
 
             modelBuilder.Entity("KineStat.Models.Question", b =>
